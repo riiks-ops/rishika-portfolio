@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rishika — Founder's Office · Strategy · Business Operations</title>
+<meta name="description" content="Rishika builds businesses and systems from zero. Co-founded a VC-accelerator-backed HR-tech startup, grew a manufacturer's inbound B2B inquiries 60%, built and led a 20-member pan-Indian team. PGP in Technology & Business Management at Masters' Union.">
+<meta property="og:title" content="Rishika — Founder's Office · Strategy · Business Operations">
+<meta property="og:description" content="I take ambiguous founder problems and build the machine that solves them — pipeline, process, team, revenue.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23C14B2A'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='38' text-anchor='middle' fill='%23FAF7F2'%3ER%3C/text%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..700;1,9..144,300..600&family=IBM+Plex+Mono:wght@400;500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF7F2;
+  --paper-deep:#F3EEE6;
+  --card:#FFFFFF;
+  --ink:#191817;
+  --muted:#6E675C;
+  --hairline:#E7E0D5;
+  --accent:#C14B2A;
+  --accent-soft:#E8927A;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono","SF Mono",Menlo,monospace;
+  --nav-h:64px;
+  --w:1180px;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-padding-top:calc(var(--nav-h) + 16px)}
+@media (prefers-reduced-motion: no-preference){html{scroll-behavior:smooth}}
+body{
+  font-family:var(--sans);
+  background:var(--paper);
+  color:var(--ink);
+  font-size:clamp(1rem,.92vw + .65rem,1.125rem);
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:var(--accent);color:var(--paper)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:var(--w);margin-inline:auto;padding-inline:clamp(20px,5vw,48px)}
+section{padding-block:clamp(76px,10vw,132px)}
+section[id]{scroll-margin-top:calc(var(--nav-h) + 20px)}
+h1,h2,h3{font-family:var(--serif);font-optical-sizing:auto;line-height:1.04;letter-spacing:-.02em;font-weight:500}
+p{color:var(--muted)}
+strong{color:var(--ink);font-weight:500}
+
+/* ---------- labels & section heads ---------- */
+.kicker{
+  font-family:var(--mono);font-size:.72rem;font-weight:500;
+  letter-spacing:.18em;text-transform:uppercase;color:var(--accent);
+  display:flex;align-items:center;gap:14px;
+}
+.kicker::before{content:"";width:34px;height:1px;background:var(--accent);flex:none}
+.section-head{margin-bottom:clamp(44px,6vw,72px)}
+.section-head h2{font-size:clamp(2rem,4.4vw,3.15rem);margin-top:18px;max-width:16ch}
+.section-sub{margin-top:14px;max-width:52ch}
+
+/* ---------- reveal ---------- */
+.reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.65,.3,1);transition-delay:var(--d,0s)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){
+  .reveal{opacity:1;transform:none;transition:none}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}
+
+/* ---------- nav ---------- */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;height:var(--nav-h);
+  background:rgba(250,247,242,.82);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  border-bottom:1px solid transparent;transition:border-color .3s ease;
+}
+.nav.scrolled{border-bottom-color:var(--hairline)}
+.nav-inner{height:var(--nav-h);display:flex;align-items:center;justify-content:space-between;gap:24px}
+.wordmark{font-family:var(--serif);font-weight:600;font-size:1.06rem;letter-spacing:.14em;text-transform:uppercase}
+.wordmark span{color:var(--accent)}
+.nav-links{display:flex;align-items:center;gap:clamp(18px,2.4vw,30px);list-style:none}
+.nav-links a{font-size:.92rem;font-weight:500;color:var(--muted);position:relative;padding-block:4px;transition:color .2s ease}
+.nav-links a::after{content:"";position:absolute;left:0;bottom:0;width:100%;height:1.5px;background:var(--accent);transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.nav-links a:hover,.nav-links a.active{color:var(--ink)}
+.nav-links a.active::after,.nav-links a:hover::after{transform:scaleX(1)}
+.nav-cta{
+  font-size:.85rem;font-weight:600;background:var(--accent);color:var(--paper);
+  padding:9px 20px;border-radius:999px;transition:background .25s ease,transform .25s ease;white-space:nowrap;
+}
+.nav-cta:hover{background:var(--ink)}
+.burger{display:none;background:none;border:0;width:40px;height:40px;cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:6px}
+.burger span{display:block;width:20px;height:1.5px;background:var(--ink);transition:transform .3s ease,opacity .3s ease}
+.burger.open span:first-child{transform:translateY(3.75px) rotate(45deg)}
+.burger.open span:last-child{transform:translateY(-3.75px) rotate(-45deg)}
+.menu{
+  position:fixed;top:var(--nav-h);left:0;right:0;z-index:49;
+  background:var(--paper);border-bottom:1px solid var(--hairline);
+  padding:10px clamp(20px,5vw,48px) 26px;
+  opacity:0;visibility:hidden;transform:translateY(-8px);
+  transition:opacity .3s ease,transform .3s ease,visibility .3s;
+}
+.menu.open{opacity:1;visibility:visible;transform:none}
+.menu ul{list-style:none;display:flex;flex-direction:column;gap:4px}
+.menu a{display:block;padding:12px 0;font-size:1.2rem;font-family:var(--serif);border-bottom:1px solid var(--hairline)}
+.menu .menu-resume{margin-top:16px;text-align:center;display:block;font-family:var(--sans);font-size:.95rem;font-weight:600;background:var(--accent);color:var(--paper);padding:13px;border-radius:999px;border-bottom:0}
+@media (max-width:860px){
+  .nav-links,.nav .nav-cta{display:none}
+  .burger{display:flex}
+}
+
+/* ---------- hero ---------- */
+.hero{min-height:100vh;min-height:100svh;display:flex;align-items:center;padding-block:calc(var(--nav-h) + 48px) 48px;position:relative}
+.hero-grid{width:100%}
+.hero .kicker{margin-bottom:26px}
+.hero h1{font-size:clamp(4rem,14.5vw,10.5rem);font-weight:550;letter-spacing:-.035em}
+.hero h1 .dot{color:var(--accent)}
+.hero-position{
+  font-family:var(--serif);font-style:italic;font-weight:400;
+  font-size:clamp(1.35rem,2.6vw,2.05rem);line-height:1.3;letter-spacing:-.01em;
+  color:var(--ink);max-width:26ch;margin-top:26px;
+}
+.hero-intro{margin-top:22px;max-width:56ch}
+.hero-ctas{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{
+  display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.95rem;
+  padding:15px 28px;border-radius:999px;transition:background .25s ease,color .25s ease,border-color .25s ease,transform .25s ease;
+}
+.btn .arr{transition:transform .25s ease}
+.btn:hover .arr{transform:translateY(3px)}
+.btn-primary{background:var(--accent);color:var(--paper)}
+.btn-primary:hover{background:var(--ink)}
+.btn-ghost{border:1px solid rgba(25,24,23,.32);color:var(--ink)}
+.btn-ghost:hover{border-color:var(--ink);background:var(--card)}
+.hero-proof{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:56px;padding-top:26px;border-top:1px solid var(--hairline)}
+.hero-proof li{list-style:none;font-family:var(--mono);font-size:.78rem;letter-spacing:.02em;color:var(--muted)}
+.hero-proof li b{color:var(--ink);font-weight:500}
+
+/* ---------- about ---------- */
+.about-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:28px}
+.about-grid p{max-width:64ch;margin-bottom:20px;font-size:clamp(1.05rem,1.05vw + .7rem,1.2rem);line-height:1.75}
+.about-grid p:last-child{margin-bottom:0}
+.about-aside{
+  margin-top:40px;padding-top:28px;border-top:1px solid var(--hairline);
+  display:flex;flex-wrap:wrap;gap:12px 36px;
+}
+.about-aside div{font-size:.9rem;color:var(--muted);max-width:44ch}
+.about-aside b{display:block;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--ink);margin-bottom:6px}
+@media (min-width:900px){
+  .about-grid{grid-template-columns:1.25fr .75fr;align-items:start}
+  .about-aside{margin-top:0;padding-top:0;border-top:0;border-left:1px solid var(--hairline);padding-left:clamp(28px,4vw,52px);flex-direction:column;gap:30px;position:sticky;top:calc(var(--nav-h) + 28px)}
+}
+
+/* ---------- capabilities ---------- */
+.caps{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:0 clamp(32px,4vw,60px)}
+.cap{padding:34px 0 30px;border-top:1px solid var(--hairline);position:relative}
+.cap-num{font-family:var(--mono);font-size:.72rem;letter-spacing:.16em;color:var(--accent);font-weight:500}
+.cap h3{font-size:clamp(1.35rem,1.8vw,1.6rem);margin-top:14px}
+.cap p{margin-top:12px;font-size:.97rem;line-height:1.62}
+.cap::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--accent);transition:width .45s ease}
+.cap:hover::after{width:100%}
+
+/* ---------- work (case studies) ---------- */
+.case{display:grid;grid-template-columns:1fr;padding-top:clamp(44px,6vw,64px);margin-top:clamp(44px,6vw,64px);border-top:1px solid var(--hairline)}
+.case-meta{grid-column:1}
+.case-index{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent)}
+.case-meta h3{font-size:clamp(1.8rem,3vw,2.5rem);margin-top:14px}
+.case-role{margin-top:8px;font-weight:500;font-size:1.02rem;color:var(--ink)}
+.case-meta dl{margin-top:22px;display:grid;gap:10px}
+.case-meta dl div{display:grid;grid-template-columns:88px 1fr;gap:12px;font-size:.9rem}
+.case-meta dt{font-family:var(--mono);font-size:.68rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);padding-top:3px}
+.case-meta dd{color:var(--ink)}
+.case-tags{margin-top:24px;display:flex;flex-wrap:wrap;gap:8px}
+.case-tags span{font-family:var(--mono);font-size:.72rem;letter-spacing:.04em;color:var(--muted);border:1px solid var(--hairline);border-radius:999px;padding:5px 13px}
+.case-body{grid-column:1;margin-top:36px}
+.block{display:grid;grid-template-columns:120px 1fr;gap:18px;padding:20px 0;border-bottom:1px solid var(--hairline)}
+.block-label{font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);padding-top:6px}
+.block p{color:var(--ink);max-width:62ch}
+.block.impact{border-bottom:0;border-left:2px solid var(--accent);background:linear-gradient(90deg,rgba(193,75,42,.05),transparent 60%);padding-inline:22px 0;margin-left:-22px;border-radius:2px}
+.block.impact .block-label{color:var(--accent)}
+.par{list-style:none;display:grid;grid-template-columns:1fr 28px 1fr 28px 1fr;gap:14px 10px;margin-top:34px;border:1px solid var(--hairline);border-radius:14px;padding:26px clamp(18px,3vw,30px);background:var(--card)}
+.par li span{display:block;font-family:var(--mono);font-size:.66rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:8px}
+.par li p{font-size:.93rem;color:var(--ink);line-height:1.55}
+.par li.arrow{display:flex;align-items:center;justify-content:center;color:var(--muted);font-family:var(--mono)}
+@media (min-width:940px){
+  .case{grid-template-columns:minmax(260px,.42fr) 1fr;gap:clamp(40px,5vw,72px)}
+  .case-meta{grid-column:1;position:sticky;top:calc(var(--nav-h) + 32px);align-self:start}
+  .case-body{grid-column:2;margin-top:0}
+}
+@media (max-width:700px){
+  .block{grid-template-columns:1fr;gap:6px;padding:16px 0}
+  .par{grid-template-columns:1fr}
+  .par li.arrow{transform:rotate(90deg);padding-block:2px}
+}
+
+/* ---------- projects ---------- */
+.projects{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:clamp(20px,3vw,30px)}
+.project{
+  background:var(--card);border:1px solid var(--hairline);border-radius:16px;
+  padding:clamp(26px,3.4vw,36px);display:flex;flex-direction:column;
+  transition:transform .3s ease,border-color .3s ease,box-shadow .3s ease;
+}
+.project:hover{transform:translateY(-4px);border-color:rgba(193,75,42,.45);box-shadow:0 18px 40px -22px rgba(25,24,23,.18)}
+.project-tags{font-family:var(--mono);font-size:.7rem;letter-spacing:.06em;color:var(--muted);display:flex;flex-wrap:wrap;gap:6px 14px}
+.project h3{font-size:clamp(1.45rem,2vw,1.75rem);margin-top:14px}
+.project-line{margin-top:8px;font-style:italic;font-size:.98rem}
+.project-blocks{margin-top:24px;display:grid;gap:16px}
+.pblock span{display:block;font-family:var(--mono);font-size:.64rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);margin-bottom:5px}
+.pblock p{font-size:.92rem;line-height:1.6;color:var(--ink)}
+.more{margin-top:clamp(44px,6vw,64px)}
+.more-title{font-family:var(--mono);font-size:.72rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+.more-row{display:grid;grid-template-columns:110px minmax(180px,.6fr) 1fr;padding:18px 0;border-bottom:1px solid var(--hairline);gap:8px 24px;align-items:baseline;transition:background .2s ease}
+.more-row:first-of-type{border-top:1px solid var(--hairline)}
+.more-row:hover{background:var(--paper-deep)}
+.more-when{font-family:var(--mono);font-size:.74rem;color:var(--muted)}
+.more-what{font-weight:600;font-size:.98rem;color:var(--ink)}
+.more-detail{font-size:.92rem}
+@media (max-width:760px){
+  .more-row{grid-template-columns:1fr;gap:2px;padding:14px 0}
+  .more-what{font-size:1rem}
+}
+
+/* ---------- how I think ---------- */
+#think .steps{border-top:1px solid var(--hairline)}
+.step{border-bottom:1px solid var(--hairline)}
+.step-head{
+  width:100%;display:flex;align-items:center;gap:clamp(18px,3vw,34px);
+  background:none;border:0;cursor:pointer;text-align:left;
+  padding:clamp(20px,2.6vw,28px) 0;color:var(--ink);
+}
+.step-num{font-family:var(--mono);font-size:.82rem;font-weight:500;color:var(--accent);flex:none;width:34px}
+.step-title{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.8rem);font-weight:500;letter-spacing:-.01em;flex:1;transition:transform .3s ease}
+.step-head:hover .step-title{transform:translateX(6px)}
+.step-icon{flex:none;font-family:var(--mono);font-size:1.2rem;color:var(--muted);transition:transform .35s ease,color .35s ease}
+.step.open .step-icon{transform:rotate(45deg);color:var(--accent)}
+.step-panel{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s cubic-bezier(.2,.65,.3,1)}
+.step.open .step-panel{grid-template-rows:1fr}
+.step-panel-inner{overflow:hidden}
+.step-practice{
+  margin:0 0 clamp(22px,3vw,30px) calc(34px + clamp(18px,3vw,34px));
+  padding:4px 0 4px 20px;border-left:2px solid var(--accent);
+  max-width:60ch;font-size:1rem;line-height:1.7;
+}
+.step-practice em{font-style:normal;font-family:var(--mono);font-size:.7rem;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);display:block;margin-bottom:6px}
+
+/* ---------- proof ---------- */
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:0 clamp(28px,4vw,54px)}
+.stat{padding:30px 0 26px;border-top:1px solid var(--hairline);position:relative}
+.stat::after{content:"";position:absolute;top:-1px;left:0;height:1px;width:0;background:var(--accent);transition:width .5s ease}
+.stat:hover::after{width:100%}
+.stat-value{font-family:var(--serif);font-weight:550;font-size:clamp(2.3rem,4.6vw,3.4rem);letter-spacing:-.02em;color:var(--ink);transition:color .3s ease}
+.stat:hover .stat-value{color:var(--accent)}
+.stat p{margin-top:10px;font-size:.88rem;line-height:1.55;max-width:30ch}
+.stat-note{margin-top:clamp(36px,5vw,52px);font-family:var(--mono);font-size:.78rem;color:var(--muted);letter-spacing:.02em}
+
+/* ---------- contact ---------- */
+#contact{background:var(--ink);color:var(--paper)}
+#contact .kicker{color:var(--accent-soft)}
+#contact .kicker::before{background:var(--accent-soft)}
+#contact h2{color:var(--paper);max-width:18ch}
+#contact .section-sub{color:rgba(250,247,242,.62)}
+.contact-email{
+  display:inline-block;margin-top:clamp(36px,5vw,56px);
+  font-family:var(--serif);font-weight:500;font-size:clamp(1.5rem,4.2vw,3.4rem);letter-spacing:-.01em;
+  color:var(--paper);border-bottom:2px solid var(--accent-soft);padding-bottom:6px;
+  transition:color .25s ease,border-color .25s ease;word-break:break-all;
+}
+.contact-email:hover{color:var(--accent-soft)}
+@media (max-width:520px){
+  .contact-email{font-size:clamp(1rem,4.4vw,1.25rem);letter-spacing:0}
+}
+.contact-links{display:flex;flex-wrap:wrap;gap:14px;margin-top:clamp(32px,4vw,44px)}
+#contact .btn-primary{background:var(--accent);color:var(--paper)}
+#contact .btn-primary:hover{background:var(--accent-soft);color:var(--ink)}
+#contact .btn-ghost{border:1px solid rgba(250,247,242,.35);color:var(--paper)}
+#contact .btn-ghost:hover{border-color:var(--paper);background:rgba(250,247,242,.02);background:transparent}
+.footer{
+  border-top:1px solid rgba(250,247,242,.16);margin-top:clamp(64px,8vw,96px);padding-top:30px;
+  display:flex;flex-wrap:wrap;gap:12px 30px;align-items:baseline;justify-content:space-between;
+  font-size:.85rem;color:rgba(250,247,242,.55);
+}
+.footer a{color:rgba(250,247,242,.75);transition:color .2s ease}
+.footer a:hover{color:var(--accent-soft)}
+.footer .to-top{font-family:var(--mono);font-size:.75rem;letter-spacing:.06em}
+</style>
+</head>
+<body>
+
+<header class="nav" id="top">
+  <div class="wrap nav-inner">
+    <a class="wordmark" href="#top" aria-label="Rishika — home">Rishika<span>.</span></a>
+    <nav aria-label="Primary">
+      <ul class="nav-links">
+        <li><a href="#about">About</a></li>
+        <li><a href="#work">Work</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#think">How I Think</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <a class="nav-cta" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume</a>
+    <button class="burger" id="burger" aria-label="Open menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<div class="menu" id="menu">
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#projects">Projects</a></li>
+    <li><a href="#think">How I Think</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="menu-resume" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume</a>
+</div>
+
+<main>
+
+  <!-- ============ HERO ============ -->
+  <section class="hero" aria-label="Introduction">
+    <div class="wrap hero-grid">
+      <p class="kicker reveal">Founder's Office · Strategy · Business Operations</p>
+      <h1 class="reveal" style="--d:.08s">Rishika<span class="dot">.</span></h1>
+      <p class="hero-position reveal" style="--d:.16s">I take ambiguous founder problems and build the machine that solves them — pipeline, process, team, revenue.</p>
+      <p class="hero-intro reveal" style="--d:.22s">Co-founder of a VC-accelerator-backed HR-tech startup. Founder's Office at an FMCG packaging manufacturer. PGP in Technology &amp; Business Management at Masters' Union. Every role I have held, I ran end to end.</p>
+      <div class="hero-ctas reveal" style="--d:.3s">
+        <a class="btn btn-primary" href="#work">Explore my work <span class="arr" aria-hidden="true">↓</span></a>
+        <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">View resume</a>
+      </div>
+      <ul class="hero-proof reveal" style="--d:.38s">
+        <li><b>+60%</b> inbound B2B inquiries, Suremy Industries</li>
+        <li><b>20-member</b> pan-India team, built and led</li>
+        <li><b>₹3L</b> revenue in 60 days, DeccoStore</li>
+        <li><b>2/30</b> national case competition</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ ABOUT ============ -->
+  <section id="about">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">01 — About</p>
+        <h2 class="reveal" style="--d:.08s">Beyond the resume</h2>
+      </div>
+      <div class="about-grid">
+        <div>
+          <!-- Headshot slot: drop a real photo at assets/me/headshot.jpg, then uncomment:
+          <figure><img src="assets/me/headshot.jpg" alt="Portrait of Rishika" style="border-radius:14px"></figure>
+          -->
+          <p class="reveal">I came to business through psychology. At Lady Shri Ram College I learned to study what people actually do rather than what they say they do — and I have been turning that into products and processes ever since. At JobCaddy it became a persona-based system that matched candidates to job descriptions. At Suremy Industries it meant asking why packaging buyers hesitate, then removing those reasons one by one.</p>
+          <p class="reveal" style="--d:.08s">I do my best work when the brief is short and the stakes are high — <em>"we need customers"</em>, <em>"this process is broken"</em>, <em>"build the team"</em>. I would rather own an ambiguous problem end to end than execute a well-defined slice of one. That is the seat I am looking for: next to a founder, where the problems are new every week and the answer is usually <em>"figure it out"</em>.</p>
+          <p class="reveal" style="--d:.14s">Off the clock I swim and play football — an All-India DAV junior once, still competing (1/50 in backstroke at the Cult.fit Swim Gala 2025).</p>
+        </div>
+        <aside class="about-aside reveal" style="--d:.18s">
+          <div><b>Now</b>PGP in Technology &amp; Business Management (YLC), Masters' Union, Gurugram. Central team, CaseUnion.</div>
+          <div><b>Before</b>B.A. (Hons) Psychology, Lady Shri Ram College for Women, University of Delhi.</div>
+          <div><b>Based in</b>Gurugram, India — open to relocation.</div>
+          <div><b>Tools I use</b>Zoho · IndiaMART · Power BI · Google Analytics · Canva · Microsoft Office.</div>
+        </aside>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WHAT I BRING ============ -->
+  <section id="bring">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">02 — Capabilities</p>
+        <h2 class="reveal" style="--d:.08s">What I bring to a Founder's Office</h2>
+        <p class="section-sub reveal" style="--d:.14s">Six capabilities, each with the receipts attached.</p>
+      </div>
+      <div class="caps">
+        <article class="cap reveal">
+          <p class="cap-num">Zero-to-one building</p>
+          <h3>01 — Building from zero</h3>
+          <p>Started a VC-accelerator-backed HR-tech startup, a store that did ₹3L in two months, and a manufacturer's first digital sales channel. When nothing exists yet, that is where I work best.</p>
+        </article>
+        <article class="cap reveal" style="--d:.06s">
+          <p class="cap-num">Growth &amp; business development</p>
+          <h3>02 — Demand, owned end to end</h3>
+          <p>Owned demand for Suremy Industries: built the IndiaMART presence from zero, grew inbound B2B inquiries by 60%, and converted 10+ of them into commercial projects.</p>
+        </article>
+        <article class="cap reveal" style="--d:.12s">
+          <p class="cap-num">Operations &amp; process</p>
+          <h3>03 — Chaos into systems</h3>
+          <p>A sampling framework that standardized client conversations. Zoho for invoicing and documentation. A lead-qualification flow for inbound. I build processes people can repeat without me.</p>
+        </article>
+        <article class="cap reveal" style="--d:.06s">
+          <p class="cap-num">Research-led strategy</p>
+          <h3>04 — Evidence before opinion</h3>
+          <p>Market research became persona-based classification at JobCaddy. Product research and vendor negotiation picked DeccoStore's six SKUs. And a 2/30 finish in a national case competition.</p>
+        </article>
+        <article class="cap reveal" style="--d:.12s">
+          <p class="cap-num">Building &amp; leading teams</p>
+          <h3>05 — Work through people</h3>
+          <p>A 20-member pan-India team at JobCaddy. A 35-member team at Project Sonder. A 6-member team at DeccoStore. I set direction, then get work done through people.</p>
+        </article>
+        <article class="cap reveal" style="--d:.18s">
+          <p class="cap-num">End-to-end ownership</p>
+          <h3>06 — The whole thread</h3>
+          <p>GTM, product, operations, client closing, team building — I hold the whole thread, not a piece of it. Give me the outcome; I will work out the method.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ WORK: CASE STUDIES ============ -->
+  <section id="work">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">03 — Work</p>
+        <h2 class="reveal" style="--d:.08s">Problems I owned, end to end</h2>
+        <p class="section-sub reveal" style="--d:.14s">Not a timeline. Two roles told the way they happened — context, problem, my part, what I did, what changed.</p>
+      </div>
+
+      <article class="case reveal" aria-labelledby="case-1-title">
+        <div class="case-meta">
+          <p class="case-index">Case 01</p>
+          <h3 id="case-1-title">Suremy Industries</h3>
+          <p class="case-role">Founder's Office</p>
+          <dl>
+            <div><dt>Org</dt><dd>Manufacturer of FMCG packaging pouches</dd></div>
+            <div><dt>Where</dt><dd>Noida, India</dd></div>
+            <div><dt>When</dt><dd>Nov 2024 – May 2026</dd></div>
+            <div><dt>Seat</dt><dd>First into the function; no playbook existed</dd></div>
+          </dl>
+          <div class="case-tags"><span>Growth</span><span>Operations</span><span>0→1</span></div>
+        </div>
+        <div class="case-body">
+          <div class="block"><span class="block-label">Context</span><p>An established packaging-pouch plant with real production capability — and, until late 2024, almost no digital footprint. Buyers searching for packaging suppliers online found no trace of the company.</p></div>
+          <div class="block"><span class="block-label">Problem</span><p>Inquiries arrived only through referrals. Samples went out in ad-hoc formats that slowed negotiations, and invoicing and documentation lived in manual records — hard to check, harder to report on.</p></div>
+          <div class="block"><span class="block-label">My role</span><p>Founder's Office. I owned business development and the digital presence, then operations and process improvement — from first inquiry to closed project.</p></div>
+          <div class="block"><span class="block-label">Approach</span><p>Fix the channel before the pitch: buyers could not find us, so nothing else mattered yet. Then standardize what buyers actually judge a supplier on — the sample. Finally digitize the back office so nothing we won slipped through admin.</p></div>
+          <div class="block"><span class="block-label">Execution</span><p>Built the company's first IndiaMART presence from scratch. Ran end-to-end lead qualification and client coordination on every inquiry. Standardized product presentations through a sampling framework. Implemented Zoho for invoicing, documentation and reporting.</p></div>
+          <div class="block impact"><span class="block-label">Impact</span><p>Inbound B2B inquiries grew by 60%, and 10+ of them converted into commercial packaging projects. Client discussions moved faster on the back of standardized samples, and reporting became an artefact instead of a memory.</p></div>
+          <ol class="par">
+            <li><span>Problem</span><p>Real buyers, no channel — and no standard way to be evaluated.</p></li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li><span>Action</span><p>First IndiaMART presence; end-to-end lead handling; a sampling framework; Zoho across invoicing.</p></li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li><span>Result</span><p>+60% inbound B2B inquiries; 10+ commercial projects closed.</p></li>
+          </ol>
+        </div>
+      </article>
+
+      <article class="case reveal" aria-labelledby="case-2-title">
+        <div class="case-meta">
+          <p class="case-index">Case 02</p>
+          <h3 id="case-2-title">JobCaddy</h3>
+          <p class="case-role">Co-Founder</p>
+          <dl>
+            <div><dt>Org</dt><dd>HR-tech platform, VC-accelerator backed</dd></div>
+            <div><dt>Where</dt><dd>Pan-India, remote-first</dd></div>
+            <div><dt>When</dt><dd>Mar 2020 – Feb 2022</dd></div>
+            <div><dt>Seat</dt><dd>Product, go-to-market, then a 20-member team</dd></div>
+          </dl>
+          <div class="case-tags"><span>0→1</span><span>Product</span><span>People</span></div>
+        </div>
+        <div class="case-body">
+          <div class="block"><span class="block-label">Context</span><p>I co-founded JobCaddy while still in college. It was an HR-tech platform meant to match candidates to job descriptions — backed by a VC accelerator, staffed by people who had never done this before.</p></div>
+          <div class="block"><span class="block-label">Problem</span><p>Recruiters screen resumes on keywords, but keywords describe people without revealing fit — good candidates get filtered out. And a two-sided marketplace starts with nothing: no product, no hiring partners, no team.</p></div>
+          <div class="block"><span class="block-label">My role</span><p>Co-founder. I owned the product and the go-to-market, and then the team that ran them.</p></div>
+          <div class="block"><span class="block-label">Approach</span><p>Make psychology the product's core instead of a keyword filter. Sign hiring partners directly and treat their reactions as the specification. Build a team and operating processes that could run without me in every room.</p></div>
+          <div class="block"><span class="block-label">Execution</span><p>Built product and go-to-market strategy from scratch. Ran strategic outreach and signed 10+ hiring partners — the validation early product-market fit needs. Created a psychology-backed resume-to-JD matching system: market research, persona-based classification, screening workflow. Built and led a 20-member pan-India team with cross-functional operating processes.</p></div>
+          <div class="block impact"><span class="block-label">Impact</span><p>A working matching engine with 10+ hiring partners on the other side validated early product-market fit — and a 20-person organization that ran across India on defined processes, not on me.</p></div>
+          <ol class="par">
+            <li><span>Problem</span><p>Keyword screening misses fit; the marketplace had no supply and no product.</p></li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li><span>Action</span><p>Psychology-backed matching system; direct partner outreach; 20-member team with real operating processes.</p></li>
+            <li class="arrow" aria-hidden="true">→</li>
+            <li><span>Result</span><p>10+ hiring partners signed; early product-market fit validated.</p></li>
+          </ol>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <!-- ============ SELECTED WORK ============ -->
+  <section id="projects">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">04 — Selected work</p>
+        <h2 class="reveal" style="--d:.08s">Three projects that show range</h2>
+        <p class="section-sub reveal" style="--d:.14s">Business building, product thinking, and running operations — the three things a Founder's Office actually does.</p>
+      </div>
+      <div class="projects">
+        <article class="project reveal">
+          <p class="project-tags"><span>0→1</span><span>Growth</span><span>Ops</span></p>
+          <h3>DeccoStore</h3>
+          <p class="project-line">A two-month experiment in building a store that pays for itself.</p>
+          <div class="project-blocks">
+            <div class="pblock"><span>Problem</span><p>Prove that a capital-light, product-led store could generate real revenue in 60 days.</p></div>
+            <div class="pblock"><span>What I did</span><p>Curated 6 SKUs through product research, supplier sourcing and vendor negotiation. Ran the website and Instagram storefront, coordinated a 6-member team, and took the store offline with 3 sales stalls.</p></div>
+            <div class="pblock"><span>Key insight</span><p>The feed built awareness — 50,000+ organic views — but the stalls closed the money: ₹85K of revenue from 700+ face-to-face visitors.</p></div>
+            <div class="pblock"><span>Outcome</span><p>₹3L revenue at roughly 10% margin in two months.</p></div>
+          </div>
+        </article>
+        <article class="project reveal" style="--d:.08s">
+          <p class="project-tags"><span>Product</span><span>Research</span></p>
+          <h3>Resume–JD matching system</h3>
+          <p class="project-line">The product core of JobCaddy — reading people, not keywords.</p>
+          <div class="project-blocks">
+            <div class="pblock"><span>Problem</span><p>Keyword screens describe candidates without revealing fit — good people get filtered out.</p></div>
+            <div class="pblock"><span>What I did</span><p>Market research into what hiring actually needs, persona-based classification of candidates, and a screening workflow that matched resumes to job descriptions on underlying fit.</p></div>
+            <div class="pblock"><span>Key insight</span><p>A job description is really a description of how someone works. Psychology supplies that layer; process supplies the scale.</p></div>
+            <div class="pblock"><span>Outcome</span><p>Became the core of JobCaddy's product, used with the 10+ hiring partners we signed.</p></div>
+          </div>
+        </article>
+        <article class="project reveal" style="--d:.16s">
+          <p class="project-tags"><span>People</span><span>Operations</span></p>
+          <h3>NOOR — festival operations</h3>
+          <p class="project-line">An 800+ attendee festival run by volunteers.</p>
+          <div class="project-blocks">
+            <div class="pblock"><span>Problem</span><p>Flagship annual college festival, 800+ attendees, no professional event infrastructure — everything runs on people and planning.</p></div>
+            <div class="pblock"><span>What I did</span><p>Selected 1/7 for the NSS core team from 300+ applicants, then supervised cross-functional teams across logistics, design and volunteer execution.</p></div>
+            <div class="pblock"><span>Key insight</span><p>Plans break at handoffs, not at tasks. Schedule around the handoffs and the tasks take care of themselves.</p></div>
+            <div class="pblock"><span>Outcome</span><p>Seamless execution for 800+ attendees across the festival's run.</p></div>
+          </div>
+        </article>
+      </div>
+
+      <div class="more reveal">
+        <p class="more-title">More work</p>
+        <div class="more-row"><span class="more-when">2026 –</span><span class="more-what">CaseUnion, central team</span><span class="more-detail">Case-community programming at Masters' Union, alongside the PGP.</span></div>
+        <div class="more-row"><span class="more-when">Mar 2025</span><span class="more-what">IMS × Scaler case competition</span><span class="more-detail">2/30 nationally at the IMS × Scaler School of Business National Case Competition — ₹30,000 prize.</span></div>
+        <div class="more-row"><span class="more-when">2019 – 20</span><span class="more-what">Project Sonder, coordinator</span><span class="more-detail">Led a 35-member team delivering workshops for 300+ attendees per event.</span></div>
+        <div class="more-row"><span class="more-when">2018 – 19</span><span class="more-what">GoldenShine Welfare Trust</span><span class="more-detail">Anchored a 700+ attendee fundraiser; ran social media outreach and cultural programming.</span></div>
+        <div class="more-row"><span class="more-when">2018 – 20</span><span class="more-what">NGO CHEHEL</span><span class="more-detail">End-to-end operations for AARZO 2019 (400+ footfall); fundraising stalls at the LSR annual function.</span></div>
+        <div class="more-row"><span class="more-when">Aug 2019</span><span class="more-what">Udaan Utsav</span><span class="more-detail">Represented Lady Shri Ram College.</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ HOW I THINK ============ -->
+  <section id="think">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">05 — How I think</p>
+        <h2 class="reveal" style="--d:.08s">A repeatable loop for ambiguous problems</h2>
+        <p class="section-sub reveal" style="--d:.14s">Seven steps I run on every new problem — each one with a real example from my work underneath. Open any step.</p>
+      </div>
+      <div class="steps reveal" style="--d:.1s" id="steps">
+        <div class="step open">
+          <button class="step-head" aria-expanded="true" aria-controls="step-p1">
+            <span class="step-num">01</span>
+            <span class="step-title">Understand the problem</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p1"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>The brief at Suremy was "more sales". The real problem: buyers searching online found no trace of the company. Fix the channel before the pitch — everything else followed from that one sentence.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p2">
+            <span class="step-num">02</span>
+            <span class="step-title">Break down the ambiguity</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p2"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>I split every brief into separately solvable pieces — channel, offer, process, people — and sequence them so each one unlocks the next. Ambiguity is only frightening while it is one big blob.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p3">
+            <span class="step-num">03</span>
+            <span class="step-title">Research before opinions</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p3"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>DeccoStore spent nothing until product research had picked 6 SKUs and vendor negotiations had set the cost. Research narrows the space before money widens it.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p4">
+            <span class="step-num">04</span>
+            <span class="step-title">Form a testable hypothesis</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p4"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>At JobCaddy the hypothesis was simple: if personas describe fit better than keywords do, recruiters will trust the match. Everything we built was designed to test that one claim.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p5">
+            <span class="step-num">05</span>
+            <span class="step-title">Prioritize without mercy</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p5"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>Hiring partners before product polish. A polished matching engine with no partners proves nothing; a rough one with ten partners proves everything.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p6">
+            <span class="step-num">06</span>
+            <span class="step-title">Execute against a deadline</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p6"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>Two months, six SKUs, one store. Constraints are not the enemy of quality — they are what forces decisions. DeccoStore closed its experiment with ₹3L of revenue because the clock would not move.</p>
+          </div></div>
+        </div>
+        <div class="step">
+          <button class="step-head" aria-expanded="false" aria-controls="step-p7">
+            <span class="step-num">07</span>
+            <span class="step-title">Measure, then iterate</span>
+            <span class="step-icon" aria-hidden="true">+</span>
+          </button>
+          <div class="step-panel" id="step-p7"><div class="step-panel-inner">
+            <p class="step-practice"><em>In practice</em>Zoho gave Suremy reporting it never had. Once you can see which inquiries convert, chasing the right ones stops being guesswork. Every loop needs an instrument.</p>
+          </div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PROOF OF WORK ============ -->
+  <section id="proof">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker reveal">06 — Proof of work</p>
+        <h2 class="reveal" style="--d:.08s">Numbers a stranger can check</h2>
+        <p class="section-sub reveal" style="--d:.14s">Every figure below comes from my resume. No rounding up, no dressing up.</p>
+      </div>
+      <div class="stats" id="stats">
+        <div class="stat reveal"><div class="stat-value" data-to="60" data-suffix="%">60%</div><p>growth in inbound B2B inquiries, Suremy Industries</p></div>
+        <div class="stat reveal" style="--d:.05s"><div class="stat-value" data-to="10" data-suffix="+">10+</div><p>B2B inquiries converted into commercial packaging projects</p></div>
+        <div class="stat reveal" style="--d:.1s"><div class="stat-value" data-prefix="₹" data-to="3" data-suffix="L">₹3L</div><p>revenue in two months from DeccoStore, at about 10% margin</p></div>
+        <div class="stat reveal" style="--d:.25s"><div class="stat-value" data-to="6">6</div><p>SKUs curated through product research and vendor negotiation</p></div>
+        <div class="stat reveal" style="--d:.3s"><div class="stat-value" data-to="50" data-suffix="K+">50K+</div><p>organic views on the DeccoStore Instagram storefront</p></div>
+        <div class="stat reveal" style="--d:.35s"><div class="stat-value" data-prefix="₹" data-to="85" data-suffix="K">₹85K</div><p>offline sales across 3 stalls, from 700+ visitors</p></div>
+        <div class="stat reveal" style="--d:.15s"><div class="stat-value" data-to="20">20</div><p>people in the pan-India team I built and led at JobCaddy</p></div>
+        <div class="stat reveal" style="--d:.2s"><div class="stat-value" data-to="10" data-suffix="+">10+</div><p>hiring partners signed through direct outreach</p></div>
+        <div class="stat reveal" style="--d:.4s"><div class="stat-value" data-to="800" data-suffix="+">800+</div><p>attendees at NOOR, the festival I ran operations for</p></div>
+        <div class="stat reveal" style="--d:.45s"><div class="stat-value" data-to="35">35</div><p>members in the Project Sonder team I coordinated</p></div>
+        <div class="stat reveal" style="--d:.5s"><div class="stat-value">1/7</div><p>selected for the NSS core team from 300+ applicants</p></div>
+        <div class="stat reveal" style="--d:.55s"><div class="stat-value">2/30</div><p>at the IMS × Scaler national case competition — ₹30,000 prize</p></div>
+      </div>
+      <p class="stat-note reveal">Employment history, dates and details for every number above are in the resume: <a href="assets/resume.pdf" target="_blank" rel="noopener" style="border-bottom:1px solid var(--accent);color:var(--ink)">rishika — resume (PDF)</a></p>
+    </div>
+  </section>
+
+  <!-- ============ CONTACT ============ -->
+  <section id="contact">
+    <div class="wrap">
+      <p class="kicker reveal">07 — Contact</p>
+      <h2 class="reveal" style="--d:.08s">Have an ambiguous, high-priority problem?</h2>
+      <p class="section-sub reveal" style="--d:.14s">Give me the brief. I will come back with structure, a plan, and the first version already moving.</p>
+      <a class="contact-email reveal" style="--d:.2s" href="mailto:rishika2028@mastersunion.org">rishika2028@mastersunion.org</a>
+      <div class="contact-links reveal" style="--d:.26s">
+        <a class="btn btn-primary" href="mailto:rishika2028@mastersunion.org">Email me</a>
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/iamrishika" target="_blank" rel="noopener">LinkedIn →</a>
+        <a class="btn btn-ghost" href="assets/resume.pdf" target="_blank" rel="noopener">Download resume</a>
+      </div>
+      <div class="footer">
+        <span>© 2026 Rishika — Founder's Office · Strategy · Business Operations</span>
+        <span>Gurugram, India</span>
+        <a class="to-top" href="#top">Back to top ↑</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* sticky nav border */
+  var nav = document.querySelector(".nav");
+  var onScroll = function(){ nav.classList.toggle("scrolled", window.scrollY > 8); };
+  window.addEventListener("scroll", onScroll, {passive:true});
+  onScroll();
+
+  /* mobile menu */
+  var burger = document.getElementById("burger");
+  var menu = document.getElementById("menu");
+  function closeMenu(){
+    menu.classList.remove("open");
+    burger.classList.remove("open");
+    burger.setAttribute("aria-expanded","false");
+    burger.setAttribute("aria-label","Open menu");
+  }
+  burger.addEventListener("click", function(){
+    var open = menu.classList.toggle("open");
+    burger.classList.toggle("open", open);
+    burger.setAttribute("aria-expanded", open ? "true" : "false");
+    burger.setAttribute("aria-label", open ? "Close menu" : "Open menu");
+  });
+  menu.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", closeMenu); });
+  document.addEventListener("keydown", function(e){ if(e.key === "Escape") closeMenu(); });
+  window.addEventListener("resize", function(){ if(window.innerWidth > 860) closeMenu(); });
+
+  /* scroll reveals */
+  var reveals = document.querySelectorAll(".reveal");
+  if("IntersectionObserver" in window && !reduced){
+    var ro = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add("in"); ro.unobserve(en.target); }
+      });
+    }, {threshold: 0.12, rootMargin: "0px 0px -40px 0px"});
+    reveals.forEach(function(el){ ro.observe(el); });
+  } else {
+    reveals.forEach(function(el){ el.classList.add("in"); });
+  }
+
+  /* active nav link */
+  var map = {about:"about", bring:"work", work:"work", projects:"projects", think:"think", proof:"think", contact:"contact"};
+  var navLinks = document.querySelectorAll(".nav-links a");
+  var linkFor = {};
+  navLinks.forEach(function(a){ linkFor[a.getAttribute("href").slice(1)] = a; });
+  if("IntersectionObserver" in window){
+    var so = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        var a = linkFor[map[en.target.id]];
+        if(!a) return;
+        if(en.isIntersecting){
+          navLinks.forEach(function(l){ l.classList.remove("active"); });
+          a.classList.add("active");
+        }
+      });
+    }, {rootMargin: "-45% 0px -50% 0px"});
+    ["about","bring","work","projects","think","proof","contact"].forEach(function(id){
+      var s = document.getElementById(id); if(s) so.observe(s);
+    });
+  }
+
+  /* animated numbers */
+  function finalText(el){
+    var pre = el.getAttribute("data-prefix") || "";
+    var suf = el.getAttribute("data-suffix") || "";
+    var to  = parseInt(el.getAttribute("data-to"), 10) || 0;
+    return {pre:pre, suf:suf, to:to};
+  }
+  function setNum(el, v, cfg){ el.textContent = cfg.pre + Math.round(v).toLocaleString("en-IN") + cfg.suf; }
+  function animate(el){
+    var cfg = finalText(el);
+    if(reduced){ setNum(el, cfg.to, cfg); return; }
+    var t0 = null, dur = 1200;
+    function tick(ts){
+      if(!t0) t0 = ts;
+      var p = Math.min((ts - t0) / dur, 1);
+      var e = 1 - Math.pow(1 - p, 4);
+      setNum(el, cfg.to * e, cfg);
+      if(p < 1) requestAnimationFrame(tick);
+    }
+    requestAnimationFrame(tick);
+  }
+  var stats = document.getElementById("stats");
+  var nums = stats ? stats.querySelectorAll(".stat-value[data-to]") : [];
+  if(!reduced){ nums.forEach(function(el){ setNum(el, 0, finalText(el)); }); }
+  if(stats && "IntersectionObserver" in window){
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(en){
+        if(en.isIntersecting){
+          if(!reduced){ nums.forEach(function(el, i){ setTimeout(function(){ animate(el); }, i * 70); }); }
+          io.disconnect();
+        }
+      });
+    }, {threshold: 0.05, rootMargin: "0px 0px -60px 0px"});
+    io.observe(stats);
+  } else if(!reduced){
+    nums.forEach(function(el){ animate(el); });
+  }
+
+  /* case-study / how-I-think accordion */
+  document.querySelectorAll(".step-head").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var step = btn.closest(".step");
+      var isOpen = step.classList.contains("open");
+      document.querySelectorAll(".step").forEach(function(s){
+        s.classList.remove("open");
+        s.querySelector(".step-head").setAttribute("aria-expanded","false");
+      });
+      if(!isOpen){
+        step.classList.add("open");
+        btn.setAttribute("aria-expanded","true");
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
